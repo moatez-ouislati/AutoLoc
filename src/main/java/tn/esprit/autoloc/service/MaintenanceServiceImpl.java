@@ -75,7 +75,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         if (!vehiculeRepository.existsById(idVehicule)) {
             throw new ResourceNotFoundException("Vehicule", idVehicule);
         }
-        return maintenanceMapper.toDTOList(
-                maintenanceRepository.findByVehiculeIdVehiculeOrderByDateDebutDesc(idVehicule));
+        return maintenanceMapper.toDTOList
+                (maintenanceRepository.findByVehiculeIdJpql(idVehicule));
     }
 }

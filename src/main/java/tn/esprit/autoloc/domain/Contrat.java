@@ -31,12 +31,13 @@ public class Contrat {
     private boolean valide;
 
     //@OneToMany(mappedBy = "contrat", fetch = FetchType.LAZY) -> Bidirectionnelle avec mappedBy
-    @JsonIgnore
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Paiement> paiements = new ArrayList<>();
 
+/**
     @ManyToOne(fetch = FetchType.LAZY)
     private Agence agence;
+**/
 
     //Reservation > contrat
     @OneToOne(fetch = FetchType.LAZY)

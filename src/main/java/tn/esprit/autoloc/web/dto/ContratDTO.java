@@ -22,6 +22,6 @@ public record ContratDTO(
 
         boolean valide,
 
-        Long idReservation,
-        Long idAgence) {
+        Long idReservation)
+         {
 }

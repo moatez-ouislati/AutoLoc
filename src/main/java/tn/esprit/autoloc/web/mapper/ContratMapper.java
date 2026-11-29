@@ -12,7 +12,6 @@ import java.util.List;
 public interface ContratMapper {
 
     @Mapping(source = "reservation.idReservation", target = "idReservation")
-    @Mapping(source = "agence.idAgence", target = "idAgence")
     ContratDTO toDTO(Contrat contrat);
 
     List<ContratDTO> toDTOList(List<Contrat> contrats);

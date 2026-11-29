@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.ContratRepository;
@@ -70,11 +71,9 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Equipement equipement = equipementRepository.findById(dto.idEquipement())
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", dto.idEquipement()));
 
-        // Set.add() renvoie false si l'équipement est déjà présent
         if (!vehicule.getEquipements().add(equipement)) {
             throw new IllegalStateException("Cet équipement est déjà affecté à ce véhicule");
         }
-        // Pas de save() : l'entité est managée, Hibernate enregistre la modification au commit
         return vehiculeMapper.toEquipementsDTO(vehicule);
     }
 
@@ -90,11 +89,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<VehiculeDTO> findByMaintenanceId(Long idMaintenance) {
+    public List<VehiculeDTO> findByMaintenanceIdJpql(Long idMaintenance) {
         if (!maintenanceRepository.existsById(idMaintenance)) {
             throw new ResourceNotFoundException("Maintenance", idMaintenance);
         }
-        return vehiculeMapper.toDTOList(
-                vehiculeRepository.findDistinctByMaintenancesIdMaintenance(idMaintenance));
+        return vehiculeMapper.toDTOList(vehiculeRepository.findByMaintenanceIdJpql(idMaintenance));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByMaintenanceIdSql(Long idMaintenance) {
+        if (!maintenanceRepository.existsById(idMaintenance)) {
+            throw new ResourceNotFoundException("Maintenance", idMaintenance);
+        }
+        return vehiculeMapper.toDTOList(vehiculeRepository.findByMaintenanceIdSql(idMaintenance));
     }
 }

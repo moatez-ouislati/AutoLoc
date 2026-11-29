@@ -23,8 +23,13 @@ public class Maintenance {
     @Column(length = 500)
     private String description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Vehicule vehicule;
+
+    /**
     //vehicule -> maintenance
     @ManyToOne(fetch = FetchType.LAZY)
     private Vehicule vehicule;
+**/
 
 }

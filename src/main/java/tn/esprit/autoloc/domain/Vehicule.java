@@ -49,12 +49,6 @@ public class Vehicule {
     @Builder.Default
     private Set<Equipement> equipements = new HashSet<>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<Maintenance> maintenances = new ArrayList<>();
-
-    @JsonIgnore
     @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
     @Builder.Default
     private List<Reservation> reservations = new ArrayList<>();

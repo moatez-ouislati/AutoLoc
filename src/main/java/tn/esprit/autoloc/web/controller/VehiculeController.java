@@ -93,19 +93,16 @@ public class VehiculeController {
         return vehiculeService.findByContratId(idContrat);
     }
 
-    @GetMapping("/by-maintenance/{idMaintenance}")
-    @Operation(summary = "Lister les véhicules d'une maintenance")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Liste des véhicules (vide si aucun)"),
-            @ApiResponse(responseCode = "400", description = "Identifiant invalide",
-                    content = @Content(schema = @Schema(implementation = ErreurDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Maintenance introuvable",
-                    content = @Content(schema = @Schema(implementation = ErreurDTO.class)))})
-    public List<VehiculeDTO> findByMaintenance(
-            @Parameter(description = "Identifiant de la maintenance", example = "1")
-            @PathVariable @Positive(message = "L'identifiant de la maintenance doit être strictement positif")
-            Long idMaintenance) {
-        return vehiculeService.findByMaintenanceId(idMaintenance);
+    @GetMapping("/by-maintenance/{idMaintenance}")                // JPQL
+    @Operation(summary = "Véhicules d'une maintenance (JPQL)")
+    public List<VehiculeDTO> findByMaintenanceJpql(@PathVariable @Positive Long idMaintenance) {
+        return vehiculeService.findByMaintenanceIdJpql(idMaintenance);
+    }
+
+    @GetMapping("/by-maintenance-sql/{idMaintenance}")            // SQL
+    @Operation(summary = "Véhicules d'une maintenance (SQL natif)")
+    public List<VehiculeDTO> findByMaintenanceSql(@PathVariable @Positive Long idMaintenance) {
+        return vehiculeService.findByMaintenanceIdSql(idMaintenance);
     }
 
     @PutMapping("/affecter-equipement")
